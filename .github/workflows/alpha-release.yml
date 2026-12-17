@@ -1,0 +1,79 @@
+name: Alpha Release
+
+on:
+  push:
+    tags: ["v*-alpha*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Alpha tag to release (for example v0.1.0-alpha.1)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            builder-args: --win
+          - os: macos-latest
+            builder-args: --mac
+          - os: ubuntu-latest
+            builder-args: --linux
+    runs-on: ${{ matrix.os }}
+    env:
+      # Alpha builds are unsigned.
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dev dependencies (electron, electron-builder)
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
+      - name: Generate app icon
+        run: node scripts/make-icon.mjs
+      - name: Build installer
+        run: npx electron-builder ${{ matrix.builder-args }} --publish never
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download all installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: artifacts
+          merge-multiple: true
+      - name: List artifacts
+        run: ls -la artifacts
+      - name: Create or update alpha pre-release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber
+          else
+            gh release create "$TAG" artifacts/* \
+              --title "CodeZer0 Desktop $TAG (open alpha)" \
+              --prerelease \
+              --notes "Open alpha build of CodeZer0 Desktop. Unsigned installers for Windows, macOS and Linux — expect OS warnings and rough edges. Feedback via issues welcome."
+          fi
