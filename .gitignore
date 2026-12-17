@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+settings.json
+codezer0-demo/
+build/icon.png
+assets/icon.png

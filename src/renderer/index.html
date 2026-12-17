@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;" />
+  <title>CodeZer0 Desktop (alpha)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#111827"/>
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#38bdf8" stroke-width="6"/>
+          <line x1="20" y1="44" x2="44" y2="20" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">CodeZer0 <span class="badge">ALPHA</span></div>
+          <div class="brand-tag">the coding agent from zero</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Workspace</h2>
+        <div id="workspace-path" class="workspace-path">No folder chosen</div>
+        <button id="choose-workspace" class="btn">Choose folder…</button>
+      </section>
+
+      <section class="panel">
+        <h2>Mode</h2>
+        <div class="segmented" role="tablist">
+          <button id="mode-plan" class="seg">Plan</button>
+          <button id="mode-build" class="seg active">Build</button>
+        </div>
+        <label class="field">
+          <span>Sandbox</span>
+          <select id="sandbox">
+            <option value="read-only">read-only</option>
+            <option value="workspace-write" selected>workspace-write</option>
+            <option value="full-access">full-access</option>
+          </select>
+        </label>
+        <button id="demo-btn" class="btn accent">▶ Try the offline demo</button>
+        <button id="settings-btn" class="btn">⚙ Settings</button>
+      </section>
+
+      <section class="panel grow">
+        <h2>Sessions</h2>
+        <ul id="sessions" class="sessions"></ul>
+      </section>
+    </aside>
+
+    <main id="main">
+      <div id="transcript">
+        <div class="welcome">
+          <h1>CodeZer0 Desktop <span class="badge">OPEN ALPHA</span></h1>
+          <p>Same agent as the CodeZer0 CLI, with a GUI. Pick a workspace, connect any
+             OpenAI-compatible model (or a local one), or run the offline demo — no API key needed.</p>
+          <p class="muted">Alpha means unsigned builds and rough edges. Feedback via GitHub issues is very welcome.</p>
+        </div>
+      </div>
+
+      <div id="composer">
+        <textarea id="prompt" rows="3" placeholder="Ask CodeZer0 to fix, build, explain…  (Enter to send, Shift+Enter for newline, @file to inline a file)"></textarea>
+        <button id="send" class="btn accent">Send</button>
+      </div>
+
+      <footer id="statusbar">
+        <span id="status-model">model: —</span>
+        <span id="status-mode">mode: build</span>
+        <span id="status-workspace">workspace: —</span>
+        <span id="status-run" class="muted"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <label class="field"><span>Provider</span><select id="set-provider"></select></label>
+      <label class="field"><span>Base URL</span><input id="set-base-url" type="text" placeholder="https://api.openai.com/v1" /></label>
+      <label class="field"><span>Model</span><input id="set-model" type="text" placeholder="gpt-4o-mini" /></label>
+      <label class="field"><span>API key (stored locally only)</span><input id="set-api-key" type="password" autocomplete="off" /></label>
+      <label class="field"><span>Max steps</span><input id="set-max-steps" type="number" min="1" max="100" /></label>
+      <div class="modal-actions">
+        <button id="settings-cancel" class="btn">Cancel</button>
+        <button id="settings-save" class="btn accent">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="approval-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="approval-title">Approve tool call?</h2>
+      <p id="approval-summary" class="muted"></p>
+      <pre id="approval-body" class="diff"></pre>
+      <div class="modal-actions">
+        <button id="approval-deny" class="btn danger">Deny</button>
+        <button id="approval-approve" class="btn accent">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

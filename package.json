@@ -1,0 +1,90 @@
+{
+  "author": "Perseu",
+  "build": {
+    "appId": "dev.codezer0.desktop",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "icon": "build/icon.png",
+    "linux": {
+      "artifactName": "CodeZer0-Desktop-${version}.${ext}",
+      "category": "Development",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "AppImage"
+        }
+      ]
+    },
+    "mac": {
+      "artifactName": "CodeZer0-Desktop-${version}-${arch}.${ext}",
+      "category": "public.app-category.developer-tools",
+      "identity": null,
+      "target": [
+        {
+          "arch": [
+            "x64",
+            "arm64"
+          ],
+          "target": "dmg"
+        }
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "CodeZer0-Desktop-${version}-setup.${ext}",
+      "oneClick": false
+    },
+    "portable": {
+      "artifactName": "CodeZer0-Desktop-${version}-portable.${ext}"
+    },
+    "productName": "CodeZer0 Desktop",
+    "win": {
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        },
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "portable"
+        }
+      ]
+    }
+  },
+  "description": "CodeZer0 Desktop (open alpha) \u2014 the coding agent from zero, with a GUI. Minimal, provider-agnostic, approval-gated.",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "homepage": "https://github.com/chambtai-sys/CodeZer0-Desktop",
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "codezer0-desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chambtai-sys/CodeZer0-Desktop.git"
+  },
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer/renderer.js && node --check src/core/tools.js && node --check src/core/agent.js && node --check src/core/demo.js && node --check src/core/sessions.js && node --check src/core/config.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "version": "0.1.0-alpha.1"
+}
