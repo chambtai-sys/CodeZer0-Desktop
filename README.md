@@ -9,10 +9,29 @@ chat transcript, tool-call cards with diffs, and approval modals.
 > bugs and rough edges, and things will change. Please report problems and
 > ideas via [GitHub issues](https://github.com/chambtai-sys/CodeZer0-Desktop/issues).
 
-## Screenshot
+## Screenshots
 
-_Coming soon — alpha screenshots will land here. In the meantime, run the
-offline demo and see it live._
+Real captures of the alpha running on Linux — no mockups.
+
+![Main window](docs/screenshots/01-main-window.png)
+
+_The main window: workspace picker, Plan/Build toggle, sandbox level,
+sessions sidebar, and the offline demo one click away._
+
+![Offline demo with tool cards](docs/screenshots/02-offline-demo.png)
+
+_The offline demo running through the real agent loop: tool cards with
+diffs, the `bash` result, and the final summary. No API key needed._
+
+![Approval modal](docs/screenshots/03-approval-modal.png)
+
+_Every write, edit, and shell command asks first, showing the diff before
+anything touches your files._
+
+![Settings](docs/screenshots/04-settings.png)
+
+_Settings with provider presets — OpenAI, OpenRouter, Ollama, LM Studio, or
+any OpenAI-compatible endpoint._
 
 ## Features
 
