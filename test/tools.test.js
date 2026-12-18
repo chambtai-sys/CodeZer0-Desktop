@@ -49,7 +49,7 @@ test('paths are confined to the workspace', async () => {
 test('full-access sandbox lifts confinement', async () => {
   const ws = tempWorkspace();
   const box = new ToolBox({ workspace: ws, sandbox: 'full-access' });
-  assert.equal(box.resolvePath('/tmp/x.txt'), '/tmp/x.txt');
+  assert.equal(box.resolvePath('/tmp/x.txt'), path.resolve('/tmp/x.txt'));
 });
 
 test('read-only sandbox blocks mutating tools', async () => {

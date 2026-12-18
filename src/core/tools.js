@@ -284,7 +284,7 @@ class ToolBox {
         const text = await fsp.readFile(entry, 'utf8').catch(() => '');
         text.split('\n').forEach((line, i) => {
           if (matches.length < 100 && regex.test(line)) {
-            matches.push(`${path.relative(this.workspace, entry)}:${i + 1}: ${line.trim()}`);
+            matches.push(`${path.relative(this.workspace, entry).split(path.sep).join('/')}:${i + 1}: ${line.trim()}`);
           }
         });
       }
@@ -303,7 +303,7 @@ class ToolBox {
         if (out.length >= 200) return;
         if (e.isDirectory() && SKIP_DIRS.has(e.name)) continue;
         const full = path.join(entry, e.name);
-        out.push(path.relative(this.workspace, full) + (e.isDirectory() ? '/' : ''));
+        out.push(path.relative(this.workspace, full).split(path.sep).join('/') + (e.isDirectory() ? '/' : ''));
         if (e.isDirectory()) await walk(full, depth + 1);
       }
     };
