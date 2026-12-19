@@ -9,6 +9,12 @@ chat transcript, tool-call cards with diffs, and approval modals.
 > bugs and rough edges, and things will change. Please report problems and
 > ideas via [GitHub issues](https://github.com/chambtai-sys/CodeZer0-Desktop/issues).
 
+## Trailer
+
+[![Watch the trailer](docs/trailer-poster.jpg)](docs/trailer.mp4)
+
+*Click the poster to watch — 38 seconds — the agent, now with a GUI.*
+
 ## Screenshots
 
 Real captures of the alpha running on Linux — no mockups.
